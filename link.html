@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopBreak - Google Play 다운로드</title>
+  <script>
+    window.onload = function() {
+      const intentUrl = "intent://details?id=com.dani.loopbreak#Intent;scheme=market;package=com.android.vending;end;";
+      const webUrl = "https://play.google.com/store/apps/details?id=com.dani.loopbreak";
+
+      if (/android/i.test(navigator.userAgent)) {
+        window.location.href = intentUrl;
+        setTimeout(function() {
+          window.location.href = webUrl;
+        }, 1500);
+      } else {
+        window.location.href = webUrl;
+      }
+    };
+  </script>
+</head>
+<body style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; margin:0; font-family:sans-serif; background:#111; color:#fff; text-align:center;">
+  <h2 style="margin-bottom:8px;">LoopBreak</h2>
+  <p style="color:#aaa; margin-bottom:24px;">구글 플레이스토어로 이동 중입니다...</p>
+  <a href="https://play.google.com/store/apps/details?id=com.dani.loopbreak" 
+     style="padding:14px 28px; background:#3DDC84; color:#000; font-weight:bold; text-decoration:none; border-radius:10px;">
+    Google Play에서 열기
+  </a>
+</body>
+</html>
